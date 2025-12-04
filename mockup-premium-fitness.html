@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPower - Centro de Entrenamiento Premium en Rosario</title>
+    <meta name="description" content="Transformá tu cuerpo y tu vida. Gym premium con entrenadores certificados, clases grupales y tecnología de última generación.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF3E3E;
+            --secondary: #0A0E27;
+            --accent: #FFD700;
+            --dark: #1A1D2E;
+            --gray: #94A3B8;
+            --light: #F8FAFC;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--secondary);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-nav {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: 
+                linear-gradient(135deg, rgba(255, 62, 62, 0.9) 0%, rgba(10, 14, 39, 0.9) 100%),
+                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            padding: 6rem 3rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -20%;
+            width: 1000px;
+            height: 1000px;
+            background: radial-gradient(circle, rgba(255, 62, 62, 0.3) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-label {
+            background: rgba(255, 62, 62, 0.2);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            color: white;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 .accent {
+            color: var(--primary);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            border: 3px solid var(--primary);
+        }
+
+        .btn:hover {
+            background: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 62, 62, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border-color: white;
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--secondary);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: white;
+            padding: 3rem;
+            margin-top: -80px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .stats-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Programs Section */
+        .programs {
+            padding: 8rem 3rem;
+            background: var(--light);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-tag {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .program-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .program-card:nth-child(1) .program-image {
+            background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80');
+        }
+
+        .program-card:nth-child(2) .program-image {
+            background-image: url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80');
+        }
+
+        .program-card:nth-child(3) .program-image {
+            background-image: url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=800&q=80');
+        }
+
+        .program-card:nth-child(4) .program-image {
+            background-image: url('https://images.unsplash.com/photo-1550345332-09e3ac987658?w=800&q=80');
+        }
+
+        .program-card:nth-child(5) .program-image {
+            background-image: url('https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800&q=80');
+        }
+
+        .program-card:nth-child(6) .program-image {
+            background-image: url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80');
+        }
+
+        .program-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .program-content {
+            padding: 2rem;
+        }
+
+        .program-content h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .program-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .program-features {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-tag {
+            background: var(--light);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        /* Trainers Section */
+        .trainers {
+            padding: 8rem 3rem;
+            background: var(--secondary);
+            color: white;
+        }
+
+        .trainers .section-tag {
+            color: var(--primary);
+        }
+
+        .trainers .section-title {
+            color: white;
+        }
+
+        .trainers .section-description {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .trainer-card {
+            text-align: center;
+        }
+
+        .trainer-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: var(--gray);
+            margin: 0 auto 2rem;
+            border: 5px solid var(--primary);
+        }
+
+        .trainer-card h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .trainer-specialty {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .trainer-bio {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 8rem 3rem;
+            background: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .pricing-card {
+            background: var(--light);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .pricing-featured {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .pricing-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-card h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .pricing-featured h3 {
+            color: white;
+        }
+
+        .price {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-period {
+            color: var(--gray);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-featured .price-period {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .pricing-featured .pricing-features li {
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 3rem;
+            background: 
+                linear-gradient(rgba(10, 14, 39, 0.95), rgba(10, 14, 39, 0.95)),
+                url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=1920&q=80') center/cover;
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            margin-top: 4rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .info-item {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .info-content h4 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-content p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            color: var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #E2E8F0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 3rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+        }
+
+        .footer-column h4 {
+            font-family: 'Oswald', sans-serif;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, #FF6B6B 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            box-shadow: 0 5px 30px rgba(255, 62, 62, 0.5);
+            z-index: 999;
+            text-decoration: none;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .stats-grid,
+            .programs-grid,
+            .trainers-grid,
+            .pricing-grid,
+            .contact-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .programs,
+            .trainers,
+            .pricing,
+            .contact {
+                padding: 4rem 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">FITPOWER</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#programas">Programas</a></li>
+                <li><a href="#precios">Precios</a></li>
+                <li><a href="#contacto" class="btn-nav">Probar Gratis</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-label">🏆 Gym #1 de Rosario</div>
+                <h1>
+                    TRANSFORMÁ
+                    <span class="accent">TU CUERPO</span>
+                </h1>
+                <p>
+                    El centro de entrenamiento más completo de la ciudad. Equipamiento de última 
+                    generación, entrenadores certificados y una comunidad que te motiva cada día.
+                </p>
+                <div>
+                    <a href="#contacto" class="btn">Clase Gratis</a>
+                    <a href="#precios" class="btn btn-secondary">Ver Planes</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">2500+</div>
+                <div class="stat-label">Miembros Activos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Entrenadores Pro</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Clases Semanales</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1200m²</div>
+                <div class="stat-label">Instalaciones</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Programs Section -->
+    <section class="programs" id="programas">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-tag">Nuestros Programas</p>
+                <h2 class="section-title">Encontrá Tu Entrenamiento Ideal</h2>
+                <p class="section-description">
+                    Variedad de clases y programas diseñados para todos los niveles y objetivos
+                </p>
+            </div>
+
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-image">
+                        <div class="program-badge">Popular</div>
+                    </div>
+                    <div class="program-content">
+                        <h3>Entrenamiento Funcional</h3>
+                        <p>
+                            Rutinas de alta intensidad que mejoran fuerza, resistencia y movilidad. 
+                            Perfecto para quemar calorías y tonificar.
+                        </p>
+                        <div class="program-features">
+                            <span class="feature-tag">45 min</span>
+                            <span class="feature-tag">Todos los niveles</span>
+                            <span class="feature-tag">Grupos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image"></div>
+                    <div class="program-content">
+                        <h3>Musculación</h3>
+                        <p>
+                            Sala equipada con máquinas de última generación. Planes personalizados 
+                            para ganar masa muscular.
+                        </p>
+                        <div class="program-features">
+                            <span class="feature-tag">Libre</span>
+                            <span class="feature-tag">Personal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image">
+                        <div class="program-badge">Nuevo</div>
+                    </div>
+                    <div class="program-content">
+                        <h3>CrossFit</h3>
+                        <p>
+                            WODs diseñados por coaches certificados. Comunidad activa y competitiva. 
+                            Resultados garantizados.
+                        </p>
+                        <div class="program-features">
+                            <span class="feature-tag">60 min</span>
+                            <span class="feature-tag">Avanzado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image"></div>
+                    <div class="program-content">
+                        <h3>Yoga & Pilates</h3>
+                        <p>
+                            Clases para mejorar flexibilidad, equilibrio y bienestar mental. 
+                            Ambiente relajado y motivador.
+                        </p>
+                        <div class="program-features">
+                            <span class="feature-tag">50 min</span>
+                            <span class="feature-tag">Principiantes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image"></div>
+                    <div class="program-content">
+                        <h3>Spinning</h3>
+                        <p>
+                            Cardio intenso al ritmo de la música. Bicicletas de última generación 
+                            con monitor de rendimiento.
+                        </p>
+                        <div class="program-features">
+                            <span class="feature-tag">45 min</span>
+                            <span class="feature-tag">Cardio</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-image"></div>
+                    <div class="program-content">
+                        <h3>Boxing</h3>
+                        <p>
+                            Entrenamiento de boxeo para todos los niveles. Mejorá tu técnica, 
+                            fuerza y resistencia.
+                        </p>
+                        <div class="program-features">
+                            <span class="feature-tag">60 min</span>
+                            <span class="feature-tag">Intenso</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section class="trainers">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-tag">Nuestro Equipo</p>
+                <h2 class="section-title">Entrenadores Certificados</h2>
+                <p class="section-description">
+                    Profesionales apasionados que te guían hacia tus objetivos
+                </p>
+            </div>
+
+            <div class="trainers-grid">
+                <div class="trainer-card">
+                    <div class="trainer-image"></div>
+                    <h3>Martín González</h3>
+                    <p class="trainer-specialty">Entrenador Funcional</p>
+                    <p class="trainer-bio">
+                        Certificado NSCA. 10 años de experiencia. 
+                        Especialista en pérdida de peso y acondicionamiento físico.
+                    </p>
+                </div>
+
+                <div class="trainer-card">
+                    <div class="trainer-image"></div>
+                    <h3>Laura Méndez</h3>
+                    <p class="trainer-specialty">Instructora de Yoga</p>
+                    <p class="trainer-bio">
+                        RYT 500 certificada. Enfoque en mindfulness 
+                        y bienestar integral. 8 años enseñando.
+                    </p>
+                </div>
+
+                <div class="trainer-card">
+                    <div class="trainer-image"></div>
+                    <h3>Roberto Silva</h3>
+                    <p class="trainer-specialty">Coach de CrossFit</p>
+                    <p class="trainer-bio">
+                        CrossFit L2 Trainer. Ex atleta de alto rendimiento. 
+                        Especialista en fuerza y potencia.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="precios">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-tag">Membresías</p>
+                <h2 class="section-title">Elegí Tu Plan Ideal</h2>
+                <p class="section-description">
+                    Sin permanencia. Cancelá cuando quieras. Primera clase gratis.
+                </p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Básico</h3>
+                    <div class="price">$25.000</div>
+                    <div class="price-period">por mes</div>
+                    <ul class="pricing-features">
+                        <li>Acceso sala de musculación</li>
+                        <li>Vestuarios y duchas</li>
+                        <li>App de seguimiento</li>
+                        <li>Horario: 6am - 10pm</li>
+                    </ul>
+                    <a href="#contacto" class="btn" style="width: 100%;">Elegir Plan</a>
+                </div>
+
+                <div class="pricing-card pricing-featured">
+                    <div class="pricing-badge">Más elegido</div>
+                    <h3>Premium</h3>
+                    <div class="price">$42.000</div>
+                    <div class="price-period">por mes</div>
+                    <ul class="pricing-features">
+                        <li>Todo del plan Básico</li>
+                        <li>Clases grupales ilimitadas</li>
+                        <li>Plan nutricional incluido</li>
+                        <li>Acceso 24/7</li>
+                        <li>Invita 1 amigo gratis/mes</li>
+                    </ul>
+                    <a href="#contacto" class="btn" style="width: 100%;">Elegir Plan</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Elite</h3>
+                    <div class="price">$65.000</div>
+                    <div class="price-period">por mes</div>
+                    <ul class="pricing-features">
+                        <li>Todo del plan Premium</li>
+                        <li>4 sesiones personales/mes</li>
+                        <li>Plan nutricional personalizado</li>
+                        <li>Evaluación física mensual</li>
+                        <li>Prioridad en reservas</li>
+                        <li>Acceso VIP lounge</li>
+                    </ul>
+                    <a href="#contacto" class="btn" style="width: 100%;">Elegir Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contacto">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-tag">Contacto</p>
+                <h2 class="section-title">Probá Tu Primera Clase Gratis</h2>
+                <p class="section-description">
+                    Visitanos y descubrí por qué somos el mejor gym de Rosario
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Encontranos</h3>
+
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-content">
+                            <h4>Ubicación</h4>
+                            <p>Av. Francia 850<br>Rosario, Santa Fe</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">⏰</div>
+                        <div class="info-content">
+                            <h4>Horarios</h4>
+                            <p>Lunes a Viernes: 6:00 - 23:00<br>
+                            Sábados: 8:00 - 20:00<br>
+                            Domingos: 9:00 - 14:00</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div class="info-content">
+                            <h4>Contacto</h4>
+                            <p>+54 341 666-7788<br>
+                            info@fitpower.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form">
+                    <h3 style="margin-bottom: 2rem; font-family: 'Oswald', sans-serif; text-transform: uppercase;">
+                        Agendá tu clase gratuita
+                    </h3>
+
+                    <div class="form-group">
+                        <label>Nombre Completo *</label>
+                        <input type="text" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Teléfono *</label>
+                        <input type="tel" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Programa de Interés</label>
+                        <select>
+                            <option>Funcional</option>
+                            <option>Musculación</option>
+                            <option>CrossFit</option>
+                            <option>Yoga</option>
+                            <option>Spinning</option>
+                            <option>Boxing</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mensaje</label>
+                        <textarea placeholder="Contanos tus objetivos..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;">Agendar Clase</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>FITPOWER</h3>
+                    <p>
+                        El centro de entrenamiento más completo de Rosario. 
+                        Transformamos vidas a través del fitness desde 2015.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="#programas">Programas</a></li>
+                        <li><a href="#precios">Precios</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Clases</h4>
+                    <ul>
+                        <li><a href="#">Funcional</a></li>
+                        <li><a href="#">CrossFit</a></li>
+                        <li><a href="#">Yoga</a></li>
+                        <li><a href="#">Spinning</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Seguinos</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 FITPOWER. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/5493411234567?text=Hola! Quiero probar una clase gratis" class="whatsapp-float">
+        💪
+    </a>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('¡Perfecto! Te contactaremos pronto para agendar tu clase gratuita.');
+        });
+
+        // Counter animation for stats
+        const animateCounters = () => {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent);
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current) + (counter.textContent.includes('+') ? '+' : '');
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = counter.textContent;
+                    }
+                };
+
+                updateCounter();
+            });
+        };
+
+        // Trigger animation when stats are visible
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        observer.observe(document.querySelector('.stats-bar'));
+    </script>
+</body>
+</html>
